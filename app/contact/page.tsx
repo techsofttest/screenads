@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 
 import {
@@ -13,9 +13,28 @@ import {
 } from "lucide-react";
 
 export default function ContactPage() {
+  const [service, setService] = useState("");
+
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState("");
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const requestedService = params.get("service");
+
+    const validServices = [
+      "Branding & Advertising",
+      "Transit Advertising",
+      "Digital Marketing",
+      "Social Media Marketing",
+      "Other",
+    ];
+
+    if (requestedService && validServices.includes(requestedService)) {
+      setService(requestedService);
+    }
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -67,34 +86,39 @@ export default function ContactPage() {
     <main className="min-h-screen bg-white text-[#212121]">
       {/* HERO SECTION */}
       <section className="relative overflow-hidden bg-brand-tint">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-16 md:py-20 lg:grid-cols-2 lg:gap-16 lg:px-10 lg:py-24">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 py-14 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16 lg:px-10 lg:py-20">
           {/* LEFT CONTENT */}
-          <div className="max-w-2xl">
-            <p className="mb-5 text-sm font-semibold uppercase tracking-[0.25em] text-[#212121]/60">
+          <div className="max-w-xl">
+            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.25em] text-[#212121]/60">
               Contact Us
             </p>
 
-            <h1 className="text-5xl font-semibold leading-tight tracking-tight md:text-6xl lg:text-7xl">
+            <h1 className="font-display text-4xl font-semibold leading-[1.05] tracking-[-0.045em] md:text-5xl lg:text-[3.5rem]">
               Have a Brand to Promote?
-              <span className="block text-[#212121]/70">Let's Talk!</span>
+              <span className="mt-1 block text-[#212121]/70">Let's Talk!</span>
             </h1>
 
-            <p className="mt-8 max-w-2xl text-lg leading-8 text-[#212121]/80">
+            <p className="mt-6 text-base leading-7 text-[#212121]/80 lg:text-lg">
               Every successful campaign begins with a conversation. Whether you
               are looking for branding solutions, digital bus screen
               advertising, digital marketing or social media promotions, we
               would love to hear about your business requirements.
             </p>
 
-            <p className="mt-4 max-w-2xl text-base leading-8 text-[#212121]/70">
+            <p className="mt-4 text-sm leading-7 text-[#212121]/70 lg:text-base">
+              We work closely with you to understand your goals and recommend
+              advertising solutions that suit your brand, audience and budget.
+            </p>
+
+            <p className="mt-4 text-sm leading-7 text-[#212121]/70 lg:text-base">
               Get in touch with Screen Ads, and let's explore how we can help
               your brand reach more people.
             </p>
           </div>
 
           {/* RIGHT IMAGE */}
-          <div className="relative">
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl shadow-xl">
+          <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl shadow-2xl">
               <Image
                 src="/images/Screen_Ads_Marketing_Pitch_Meeting.jpeg"
                 alt="Screen Ads marketing and advertising meeting"
@@ -104,6 +128,9 @@ export default function ContactPage() {
                 className="object-cover"
               />
             </div>
+
+            {/* Decorative element */}
+            <div className="absolute -bottom-5 -right-5 -z-10 h-32 w-32 rounded-2xl bg-brand-orange/30" />
           </div>
         </div>
       </section>
@@ -361,6 +388,7 @@ export default function ContactPage() {
               </div>
 
               {/* SERVICE */}
+              {/* SERVICE */}
               <div>
                 <label
                   htmlFor="service"
@@ -372,7 +400,8 @@ export default function ContactPage() {
                 <select
                   id="service"
                   name="service"
-                  defaultValue=""
+                  value={service}
+                  onChange={(e) => setService(e.target.value)}
                   required
                   className="w-full rounded-xl border border-[#212121]/20 bg-brand-tint px-4 py-3.5 text-sm outline-none transition focus:border-[#212121] focus:bg-white"
                 >
@@ -384,7 +413,7 @@ export default function ContactPage() {
                     Branding & Advertising
                   </option>
 
-                  <option value="Transit Advertising – Digital Bus Screen Advertising">
+                  <option value="Transit Advertising">
                     Transit Advertising – Digital Bus Screen Advertising
                   </option>
 
@@ -394,7 +423,7 @@ export default function ContactPage() {
                     Social Media Marketing
                   </option>
 
-                  <option value="other">Other</option>
+                  <option value="Other">Other</option>
                 </select>
               </div>
 
