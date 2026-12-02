@@ -120,7 +120,7 @@ export default function ContactPage() {
           <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl shadow-2xl">
               <Image
-                src="/images/Screen_Ads_Marketing_Pitch_Meeting.jpeg"
+                src="/images/Screen_Ads_Meeting.jpeg"
                 alt="Screen Ads marketing and advertising meeting"
                 fill
                 priority

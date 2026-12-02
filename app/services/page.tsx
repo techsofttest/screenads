@@ -199,7 +199,7 @@ export default function ServicesPage() {
           <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
             <div className="relative aspect-[4/3] overflow-hidden rounded-2xl shadow-2xl">
               <Image
-                src="/images/Screen_Ads_Team_Presentation.jpeg"
+                src="/images/Screen_Ads_Presentation.jpeg"
                 alt="Screen Ads creative team and advertising solutions"
                 fill
                 priority
@@ -417,10 +417,24 @@ export default function ServicesPage() {
       {/* CLOSING CTA */}
       <section
         id="contact"
-        className="relative overflow-hidden bg-[#212121] px-6 py-24 text-white lg:px-10 lg:py-32"
+        className="relative isolate overflow-hidden bg-[#212121] px-6 py-24 text-white lg:px-10 lg:py-32"
       >
+        {/* BACKGROUND IMAGE */}
+        <div className="absolute inset-y-0 right-0 w-full lg:w-[55%]">
+          <Image
+            src="/images/Digital_Bus_Advertising.jpeg"
+            alt="Digital bus screen advertising in the city"
+            fill
+            sizes="(max-width: 1024px) 100vw, 55vw"
+            className="object-cover object-center opacity-40"
+          />
+        </div>
+
+        {/* DARK OVERLAY */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#212121] via-[#212121]/95 to-[#212121]/40" />
+
         <div className="relative z-10 mx-auto max-w-7xl">
-          <div className="max-w-4xl">
+          <div className="max-w-3xl">
             <p className="mb-6 text-sm font-semibold uppercase tracking-[0.25em] text-white/65">
               Let's Work Together
             </p>
@@ -449,6 +463,7 @@ export default function ServicesPage() {
           </div>
         </div>
 
+        {/* DECORATIVE GLOW */}
         <div className="pointer-events-none absolute -right-32 -top-32 h-96 w-96 rounded-full bg-[#975bf0]/20 blur-[100px]" />
         <div className="pointer-events-none absolute -bottom-40 left-1/3 h-96 w-96 rounded-full bg-[#6cc6fa]/10 blur-[100px]" />
       </section>
