@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
+
 import {
   ArrowUpRight,
   MapPin,
@@ -65,13 +67,14 @@ export default function ContactPage() {
     <main className="min-h-screen bg-white text-[#212121]">
       {/* HERO SECTION */}
       <section className="relative overflow-hidden bg-brand-tint">
-        <div className="mx-auto max-w-7xl px-6 pt-20 pb-24 lg:px-10 lg:pt-24 lg:pb-32">
-          <div className="max-w-4xl">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-6 py-16 md:py-20 lg:grid-cols-2 lg:gap-16 lg:px-10 lg:py-24">
+          {/* LEFT CONTENT */}
+          <div className="max-w-2xl">
             <p className="mb-5 text-sm font-semibold uppercase tracking-[0.25em] text-[#212121]/60">
               Contact Us
             </p>
 
-            <h1 className="text-5xl font-semibold leading-tight tracking-tight md:text-7xl">
+            <h1 className="text-5xl font-semibold leading-tight tracking-tight md:text-6xl lg:text-7xl">
               Have a Brand to Promote?
               <span className="block text-[#212121]/70">Let's Talk!</span>
             </h1>
@@ -87,6 +90,20 @@ export default function ContactPage() {
               Get in touch with Screen Ads, and let's explore how we can help
               your brand reach more people.
             </p>
+          </div>
+
+          {/* RIGHT IMAGE */}
+          <div className="relative">
+            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-3xl shadow-xl">
+              <Image
+                src="/images/Screen_Ads_Marketing_Pitch_Meeting.jpeg"
+                alt="Screen Ads marketing and advertising meeting"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
+              />
+            </div>
           </div>
         </div>
       </section>
