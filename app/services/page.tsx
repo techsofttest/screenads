@@ -156,27 +156,30 @@ export default function ServicesPage() {
   return (
     <main className="min-h-screen bg-white text-[#212121]">
       {/* HERO SECTION */}
+
+      {/* HERO SECTION */}
       <section className="relative overflow-hidden bg-brand-tint">
-        <div className="mx-auto max-w-7xl px-6 pt-20 pb-24 lg:px-10 lg:pt-24 lg:pb-32">
-          <div className="max-w-5xl">
-            <p className="mb-6 text-sm font-semibold uppercase tracking-[0.25em] text-[#212121]/60">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 py-14 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16 lg:px-10 lg:py-20">
+          {/* LEFT CONTENT */}
+          <div className="max-w-xl">
+            <p className="mb-5 text-xs font-semibold uppercase tracking-[0.25em] text-[#212121]/60">
               Our Services
             </p>
 
-            <h1 className="font-display text-5xl font-semibold leading-[0.98] tracking-[-0.05em] md:text-7xl lg:text-8xl">
+            <h1 className="font-display text-4xl font-semibold leading-[1.05] tracking-[-0.045em] md:text-5xl lg:text-[3.5rem]">
               Complete Advertising Solutions.
-              <span className="block text-[#212121]/70">
+              <span className="mt-1 block text-[#212121]/70">
                 One Creative Partner.
               </span>
             </h1>
 
-            <p className="mt-9 max-w-3xl text-lg leading-8 text-[#212121]/80 md:text-xl">
+            <p className="mt-6 text-base leading-7 text-[#212121]/80 lg:text-lg">
               At Screen Ads, we offer a range of advertising and marketing
               services designed to help businesses establish their identity,
               increase visibility and connect with their target audiences.
             </p>
 
-            <p className="mt-5 max-w-3xl text-base leading-8 text-[#212121]/70">
+            <p className="mt-4 text-sm leading-7 text-[#212121]/70 lg:text-base">
               Our approach combines creative communication with the right
               advertising platforms to deliver meaningful brand exposure.
               Explore our services and discover how we can help your business
@@ -185,11 +188,27 @@ export default function ServicesPage() {
 
             <Link
               href="#service-list"
-              className="group mt-10 inline-flex items-center gap-4 bg-[#212121] px-7 py-4 text-sm font-semibold text-white transition hover:bg-brand-orange"
+              className="group mt-7 inline-flex items-center gap-3 bg-[#212121] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-brand-orange"
             >
               Explore Our Services
               <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
             </Link>
+          </div>
+
+          {/* RIGHT IMAGE */}
+          <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-2xl shadow-2xl">
+              <Image
+                src="/images/Screen_Ads_Team_Presentation.jpeg"
+                alt="Screen Ads creative team and advertising solutions"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
+              />
+            </div>
+
+            <div className="absolute -bottom-5 -right-5 -z-10 h-32 w-32 rounded-2xl bg-brand-orange/30" />
           </div>
         </div>
       </section>
@@ -330,7 +349,7 @@ export default function ServicesPage() {
                 {/* TRANSIT ADVERTISING CTA */}
                 {index === 1 && (
                   <Link
-                    href="/contact#contact-form"
+                    href="/contact?service=Transit%20Advertising#contact-form"
                     className="group mt-8 inline-flex items-center gap-3 bg-[#212121] px-6 py-4 text-sm font-semibold text-white transition hover:bg-brand-orange"
                   >
                     Book Your Bus Screen Advertisement
