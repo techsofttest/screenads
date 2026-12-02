@@ -36,7 +36,7 @@ export function Footer() {
             <ScrollReveal direction="up" delay={0.2}>
               <div className="mt-7 sm:mt-9">
                 <Button
-                  href="mailto:"
+                  href="/contact"
                   variant="primary"
                   className="gap-3 px-5 py-3 text-sm sm:px-6 sm:py-3.5"
                 >
