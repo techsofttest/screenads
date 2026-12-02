@@ -25,7 +25,7 @@ export default function ContactPage() {
 
     const validServices = [
       "Branding & Advertising",
-      "Transit Advertising",
+      "Transit Advertising – Digital Bus Screen Advertising",
       "Digital Marketing",
       "Social Media Marketing",
       "Other",
@@ -413,7 +413,7 @@ export default function ContactPage() {
                     Branding & Advertising
                   </option>
 
-                  <option value="Transit Advertising">
+                  <option value="Transit Advertising – Digital Bus Screen Advertising">
                     Transit Advertising – Digital Bus Screen Advertising
                   </option>
 
