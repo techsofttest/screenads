@@ -223,11 +223,11 @@ export default function ContactPage() {
 
             <div className="space-y-4">
               <a
-                href="mailto:info@screenads.co.in"
+                href="mailto:sales@screenads.co.in"
                 className="flex items-center gap-3 text-sm font-semibold transition hover:text-[#212121]/60 break-all"
               >
                 <Mail size={17} className="shrink-0" />
-                info@screenads.co.in
+                sales@screenads.co.in
               </a>
 
               <a
